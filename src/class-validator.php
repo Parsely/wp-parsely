@@ -37,16 +37,17 @@ class Validator {
 	/**
 	 * Validates the passed Metadata Secret.
 	 *
-	 * Currently, the Metadata Secret is considered valid if it is exactly 10
-	 * characters.
+	 * The Metadata Secret is considered valid if it is 10 characters long (the
+	 * legacy format) or 43 characters long (the format Parse.ly issues now).
 	 *
 	 * @since 3.9.0
+	 * @since 3.26.2 Accepts 43-character Metadata Secrets.
 	 *
 	 * @param string $metadata_secret The Metadata Secret to be validated.
 	 * @return bool True if the Metadata Secret is valid, false otherwise.
 	 */
 	public static function validate_metadata_secret( string $metadata_secret ): bool {
-		return strlen( $metadata_secret ) === 10;
+		return in_array( strlen( $metadata_secret ), array( 10, 43 ), true );
 	}
 
 	/**

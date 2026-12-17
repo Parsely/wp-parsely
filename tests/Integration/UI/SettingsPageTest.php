@@ -320,6 +320,14 @@ final class SettingsPageTest extends TestCase {
 			$this->transform_pch_options_for_validation( $options )
 		);
 		self::assertSame( $expected, $actual );
+
+		$options['metadata_secret'] = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJ0123456'; // 43 characters.
+		$expected                   = $options;
+
+		$actual = self::$settings_page->validate_options(
+			$this->transform_pch_options_for_validation( $options )
+		);
+		self::assertSame( $expected, $actual );
 	}
 
 	/**
