@@ -30,6 +30,7 @@ final class ValidatorTest extends TestCase {
 	public function test_validate_valid_metadata_secrets(): void {
 		$valid_metadata_secrets = array(
 			'goodlength',
+			'abcdefghijklmnopqrstuvwxyzABCDEFGHIJ0123456', // 43 characters.
 		);
 
 		foreach ( $valid_metadata_secrets as $valid_metadata_secret ) {
@@ -45,13 +46,16 @@ final class ValidatorTest extends TestCase {
 	 * @covers \Parsely\Validator::validate_metadata_secret
 	 */
 	public function test_validate_invalid_metadata_secrets(): void {
-		$valid_metadata_secrets = array(
+		$invalid_metadata_secrets = array(
+			'',
 			'too_short',
 			'too_long_to_be_valid',
+			'abcdefghijklmnopqrstuvwxyzABCDEFGHIJ012345', // 42 characters.
+			'abcdefghijklmnopqrstuvwxyzABCDEFGHIJ01234567', // 44 characters.
 		);
 
-		foreach ( $valid_metadata_secrets as $valid_metadata_secret ) {
-			self::assertFalse( Validator::validate_metadata_secret( $valid_metadata_secret ) );
+		foreach ( $invalid_metadata_secrets as $invalid_metadata_secret ) {
+			self::assertFalse( Validator::validate_metadata_secret( $invalid_metadata_secret ) );
 		}
 	}
 }
